@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* ! Colors */
+  --color-primary: #1d61d8;
+  --color-primary-hover: #154eba;
+
+  /* ! Sidebar */
+  --color-sidebar-bg: #111a2e;
+  --color-sidebar-text: #8e9bb0;
+  --color-sidebar-hover: #1b273e;
+  --color-sidebar-active: #1d61d8;
+
+  /* ! Backgrounds */
+  --color-app-bg: #f5f7fb;
+  --color-card-bg: #ffffff;
+  --color-subtle-bg: #f8fafc;
+
+  /* ! KPI Accents  */
+  --color-kpi-blue-bg: #e8f0fe;
+  --color-kpi-blue-icon: #1d61d8;
+
+  --color-kpi-green-bg: #e6f7eff;
+  --color-kpi-green-icon: #22c55e;
+
+  --color-kpi-purple-bg: #f3e8ff;
+  --color-kpi-purple-icon: #a855f7;
+
+  /* ! Text */
+  --color-heading: #0f172a;
+  --color-body: #334155;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  /* ! Semantic Action Colors */
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+
+  /* ! Typography */
+  --font-sans: "Inter", sans-serif;
+
+  /* ! Radius */
+  --radius-card: 0.75rem;
+  --radius-btn: 0.5rem;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-hover text-white text-sm font-medium rounded-btn shadow-sm transition-all;
+  }
+  .kpi-card {
+    @apply flex items-center gap-4 p-5 bg-card-bg rounded-card border border-border shadow-sm;
+  }
+  .kpi-card-icon {
+    @apply flex items-center justify-center w-14 h-14 rounded-xl bg-kpi-blue-bg text-kpi-blue-icon;
+  }
+  .kpi-card-title {
+    @apply text-xs font-medium text-muted;
+  }
+  .kpi-card-value {
+    @apply text-2xl font-bold text-heading mt-0.5;
+  }
+
+  .link {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-sidebar-text hover:bg-sidebar-hover hover:text-white rounded-btn transition-colors;
+  }
+  .active-link {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-white bg-primary rounded-btn transition-colors;
+  }
+
+  .input-search-container {
+    @apply relative min-w-60;
+  }
+  .input-search-icon-container {
+    @apply absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-muted;
+  }
+  .input-search {
+    @apply w-full pl-9 pr-4 py-2 bg-white border border-border rounded-btn text-sm text-heading placeholder-muted focus:outline-none focus:border-primary transition-colors;
+  }
+
+  .table-row {
+    @apply border-b border-border hover:bg-subtle-bg/50 transition-colors;
+  }
+  .table-image {
+    @apply w-10 h-10 object-contain rounded-md bg-subtle-bg p-1;
+  }
+  .table-buttons {
+    @apply p-1.5 text-primary hover:bg-kpi-blue-bg rounded-md;
+  }
+  .table-td {
+    @apply p-3 text-sm text-muted;
+  }
+}
