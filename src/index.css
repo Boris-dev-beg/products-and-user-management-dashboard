@@ -20,7 +20,7 @@
   --color-kpi-blue-bg: #e8f0fe;
   --color-kpi-blue-icon: #1d61d8;
 
-  --color-kpi-green-bg: #e6f7eff;
+  --color-kpi-green-bg: #e6f7ef;
   --color-kpi-green-icon: #22c55e;
 
   --color-kpi-purple-bg: #f3e8ff;
@@ -45,22 +45,26 @@
 }
 
 @layer components {
+  /* ! BUTTONS */
   .btn-primary {
     @apply inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-hover text-white text-sm font-medium rounded-btn shadow-sm transition-all;
   }
+
+  /* ! KIP CARD */
   .kpi-card {
     @apply flex items-center gap-4 p-5 bg-card-bg rounded-card border border-border shadow-sm;
   }
   .kpi-card-icon {
-    @apply flex items-center justify-center w-14 h-14 rounded-xl bg-kpi-blue-bg text-kpi-blue-icon;
+    @apply flex items-center justify-center w-18 h-18 rounded-xl;
   }
   .kpi-card-title {
-    @apply text-xs font-medium text-muted;
+    @apply font-semibold text-muted;
   }
   .kpi-card-value {
     @apply text-2xl font-bold text-heading mt-0.5;
   }
 
+  /* ! LINKs */
   .link {
     @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-sidebar-text hover:bg-sidebar-hover hover:text-white rounded-btn transition-colors;
   }
@@ -68,6 +72,7 @@
     @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-white bg-primary rounded-btn transition-colors;
   }
 
+  /* ! INPUTs */
   .input-search-container {
     @apply relative min-w-60;
   }
@@ -78,6 +83,7 @@
     @apply w-full pl-9 pr-4 py-2 bg-white border border-border rounded-btn text-sm text-heading placeholder-muted focus:outline-none focus:border-primary transition-colors;
   }
 
+  /* ! TABLE */
   .table-row {
     @apply border-b border-border hover:bg-subtle-bg/50 transition-colors;
   }
