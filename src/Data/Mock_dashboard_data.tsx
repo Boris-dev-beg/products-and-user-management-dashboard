@@ -56,3 +56,51 @@ export const KPIsDatas = [
     iconColor: "purple",
   },
 ];
+
+export const Products = [
+  {
+    id: "0",
+    image: "/",
+    name: "iphone 9",
+    category: "smartphone",
+    prix: 549,
+    quantity: 94,
+    brand: "Apple",
+  },
+  {
+    id: "1",
+    image: "/",
+    name: "Sanmsung Universe 9",
+    category: "laptop",
+    prix: 1249,
+    quantity: 50,
+    brand: "Samsung",
+  },
+  {
+    id: "3",
+    image: "/",
+    name: "Apple watch Serie 4",
+    category: "smartwatches",
+    prix: 399,
+    quantity: 100,
+    brand: "Apple",
+  },
+  {
+    id: "4",
+    image: "/",
+    name: "CanonEOS 80D",
+    category: "cameras",
+    prix: 929,
+    quantity: 7,
+    brand: "Canon",
+  },
+  {
+    id: "5",
+    image: "/",
+    name: "Sonny WH-1000XM3",
+    category: "headphones",
+    prix: 299,
+    quantity: 95,
+    brand: "Sonny",
+  },
+];

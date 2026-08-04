@@ -49,6 +49,12 @@
   .btn-primary {
     @apply inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-hover text-white text-sm font-medium rounded-btn shadow-sm transition-all;
   }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-heading hover:bg-body text-white text-sm font-medium rounded-btn shadow-sm transition-all;
+  }
+  .btn-outline {
+    @apply inline-flex items-center px-4 py-2 border border-border hover:bg-muted/10 text-body text-sm font-medium rounded-btn shadow-sm transition-all;
+  }
 
   /* ! KIP CARD */
   .kpi-card {
@@ -77,15 +83,15 @@
     @apply relative min-w-60;
   }
   .input-search-icon-container {
-    @apply absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-muted;
+    @apply absolute inset-y-0 left-0 flex items-center pl-3 text-muted;
   }
-  .input-search {
-    @apply w-full pl-9 pr-4 py-2 bg-white border border-border rounded-btn text-sm text-heading placeholder-muted focus:outline-none focus:border-primary transition-colors;
+  .input {
+    @apply px-4 py-3 bg-white border border-border rounded-btn text-sm text-heading placeholder-muted focus:outline-none focus:border-primary transition-colors;
   }
 
   /* ! TABLE */
-  .table-row {
-    @apply border-b border-border hover:bg-subtle-bg/50 transition-colors;
+  .table-row_ {
+    @apply *:py-2 border-b border-border hover:bg-subtle-bg/50 transition-colors;
   }
   .table-image {
     @apply w-10 h-10 object-contain rounded-md bg-subtle-bg p-1;
@@ -94,6 +100,6 @@
     @apply p-1.5 text-primary hover:bg-kpi-blue-bg rounded-md;
   }
   .table-td {
-    @apply p-3 text-sm text-muted;
+    @apply p-3 text-sm text-body;
   }
 }

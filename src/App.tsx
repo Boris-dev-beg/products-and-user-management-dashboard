@@ -5,7 +5,7 @@ import DashboardLayout from "./components/Layouts/Dashboard/DashboardLayout";
 
 function App() {
   return (
-    <section className="flex max-w-screen max-h-screen h-screen w-screen">
+    <section className="flex max-w-screen min-h-screen h-full ">
       <SideBar />
       <main className="flex flex-col w-full h-full bg-app-bg">
         <TopBar />
