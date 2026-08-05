@@ -13,7 +13,7 @@ export function SearchInput({
     <div className="input-search-container w-2/3">
       <button
         disabled={searchValue === ""}
-        className="input-search-icon-container text-heading disabled:text-body cursor-pointer z-50 disabled:cursor-default"
+        className="input-search-icon-container text-heading disabled:text-body cursor-pointer z-10 disabled:cursor-default"
       >
         <Search />
       </button>

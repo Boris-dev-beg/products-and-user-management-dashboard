@@ -7,7 +7,7 @@ export default function useProducts() {
   // ! States
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
-  const [product, setProduct] = useState<Product>();
+  const [product, setProduct] = useState<Product>({} as Product);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<ErrorType | null>(null);
@@ -81,9 +81,10 @@ export default function useProducts() {
     async function fetchProduct() {
       try {
         setLoading(true);
+        setError(null);
         const response = await productsService.getOne(id);
 
-        setProduct(response.product);
+        setProduct(response);
         setLoading(false);
       } catch (err) {
         setError(err as ErrorType);

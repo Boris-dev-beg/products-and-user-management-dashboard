@@ -9,11 +9,13 @@ export function ProductTable({
   body,
   loading,
   error,
+  Open,
 }: {
   error: ErrorType;
   loading: boolean;
   header: string[];
   body: Product[];
+  Open: (id: number) => void;
 }) {
   return (
     <table className="border-collapse">
@@ -28,7 +30,7 @@ export function ProductTable({
         ) : loading ? (
           <Products_loading />
         ) : (
-          <Body body={body} />
+          <Body body={body} Open={Open} />
         )}
       </tbody>
     </table>
@@ -47,7 +49,13 @@ const Header = ({ header }: { header: string[] }) => {
   );
 };
 
-const Body = ({ body }: { body: Product[] }) => {
+const Body = ({
+  body,
+  Open,
+}: {
+  body: Product[];
+  Open: (id: number) => void;
+}) => {
   return (
     <>
       {body.map((prod, index) => (
@@ -69,7 +77,10 @@ const Body = ({ body }: { body: Product[] }) => {
           <td className="table-td">{prod.brand}</td>
           <td className="table-td">
             <span className="flex gap-2 w-full items-center justify-between *:size-8 *:p-1 *:active:scale-95 *:shadow-none">
-              <Eye className="btn-outline text-primary" />
+              <Eye
+                className="btn-outline text-primary"
+                onClick={() => Open(prod.id)}
+              />
               <Pen className="btn-outline text-primary" />
               <Trash2 className="btn-outline hover:text-danger-hover text-danger" />
             </span>
@@ -81,18 +92,42 @@ const Body = ({ body }: { body: Product[] }) => {
 };
 
 // ! USERs TABLE
-export function UserTable({ Users }: { Users: User[] }) {
+export function UserTable({
+  Users,
+  error,
+  loading,
+}: {
+  Users: User[];
+  error: ErrorType;
+  loading: boolean;
+}) {
+  console.log("Users:", Users)
   return (
     <table>
       <tbody>
-        {Users.map((user, index) => (
-          <TableRow user={user} key={index} />
-        ))}
+        {error ? (
+          <tr>
+            <Products_errors error={error} />
+          </tr>
+        ) : loading ? (
+          <Products_loading />
+        ) : (
+          <BodyUser users={Users} />
+        )}
       </tbody>
     </table>
   );
 }
 
+const BodyUser = ({ users }: { users: User[] }) => {
+  return (
+    <>
+      {users.map((user, index) => (
+        <TableRow user={user} key={index} />
+      ))}
+    </>
+  );
+};
 const TableRow = ({ user }: { user: User }) => {
   return (
     <tr className="table-row_ *:py-4">
@@ -101,21 +136,23 @@ const TableRow = ({ user }: { user: User }) => {
           <span className="rounded-full overflow-hidden size-18 border">
             <img
               src={user.image}
-              alt={user.name}
+              alt={user.firstName}
               className="object-cover size-full"
             />
           </span>
           <div className="flex flex-col gap-1">
-            <h2 className="font-semibold text-lg text-heading">{user.name}</h2>
+            <h2 className="font-semibold text-lg text-heading">
+              {user.firstName} {user.lastName}
+            </h2>
             <p>{user.email}</p>
-            <p>{user.location}</p>
+            <p>{user.address.country}</p>
           </div>
         </div>
       </td>
       <td className="table-td">
         <div className="flex flex-col gap-1 justify-center my-auto">
-          <h2>{user.phone_number}</h2>
-          <p>{user.entreprise}</p>
+          <h2>{user.phone}</h2>
+          <p>{user.company.name}</p>
         </div>
       </td>
       <td className="table-td">

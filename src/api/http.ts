@@ -1,22 +1,22 @@
-import { apiProducts } from "./client";
+import { api } from "./client";
 
 export async function get<T>(URL: string) {
-  const response = apiProducts.get(URL);
+  const response = api.get(URL);
 
   return response.json<T>();
 }
 
 export async function post<T>(url: string, data: any) {
-  const response = apiProducts.post(url, data);
+  const response = api.post(url, data);
   return response.json<T>();
 }
 
 export async function put<T>(url: string, data: any) {
-  const response = apiProducts.put(url, data);
+  const response = api.put(url, data);
   return response.json<T>();
 }
 
 export async function del<T>(url: string) {
-  const response = apiProducts.delete(url);
+  const response = api.delete(url);
   return response.json<T>();
 }

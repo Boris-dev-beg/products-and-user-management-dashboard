@@ -8,7 +8,7 @@ export const productsService = {
   },
   async getOne(id: number) {
     // ? Get a single products
-    return get<{ product: Product }>(`products/${id}`);
+    return get<Product>(`products/${id}`);
   },
   async search(search: string) {
     // ? Seach a products

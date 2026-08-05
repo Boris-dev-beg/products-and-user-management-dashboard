@@ -2,8 +2,22 @@ import KPIsCard from "../../components/cards/KPIsCard";
 import { KPIsDatas } from "../../Data/Mock_dashboard_data";
 import ProductsTable from "../../components/Tables/ProductsTable";
 import UsersTable from "../../components/Tables/UsersTable";
+import { useState } from "react";
+import ProductDescription from "./products/ProductDescription";
+import useProducts from "../../hooks/useProducts";
 
 export default function Dashboard() {
+  // ! States
+  const [isOpen, setIsOpen] = useState(false);
+  const { product, products, loading, error, search, filter, getOne } =
+    useProducts();
+  // ! Functions
+  const handleOpen = (id: number) => {
+    setIsOpen(true);
+    getOne(id);
+    console.log("ID:", id, "Product:", product);
+  };
+  // ! Render
   return (
     <>
       {/* KPIS Card */}
@@ -20,9 +34,20 @@ export default function Dashboard() {
         ))}
       </div>
 
+      {/* Form Details */}
+      {isOpen && (
+        <ProductDescription product={product} close={() => setIsOpen(false)} />
+      )}
       <div className="flex flex-col gap-4 w-full h-full">
         {/* Products */}
-        <ProductsTable />
+        <ProductsTable
+          products={products}
+          loading={loading}
+          error={error}
+          search={search}
+          filter={filter}
+          Open={handleOpen}
+        />
         {/* Users */}
         <UsersTable />
       </div>

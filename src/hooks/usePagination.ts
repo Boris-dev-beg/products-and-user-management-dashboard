@@ -7,7 +7,7 @@ export default function usePagination<T>(datas: T[], itemsPerPage: number) {
   const start = (actualPage - 1) * itemsPerPage;
   const end = start + itemsPerPage;
 
-  const productsToShow = datas.slice(start, end);
+  const productsToShow = datas.slice(start, end) || [10];
 
   // ! Functions
   const GotoNextPage = () =>

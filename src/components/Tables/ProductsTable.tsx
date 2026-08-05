@@ -3,14 +3,22 @@ import { Button } from "../common/Buttons";
 import { FilterInput, SearchInput } from "../common/Inputs";
 import { ProductTable } from "./Tables";
 import { TabFooter } from "../common/TabFooter";
-import useProducts from "../../hooks/useProducts";
 import type { ErrorType } from "../Errors/types/error.type";
 import usePagination from "../../hooks/usePagination";
 import { useState } from "react";
+import type { Product } from "../../types/types";
 
-export default function ProductsTable() {
+export default function ProductsTable({
+  Open, products, loading, error, search, filter 
+}: {
+  Open: (id: number) => void;
+   products: Product[], 
+   loading:  boolean, 
+   error: ErrorType | null, 
+   search:(searchTerm: string) => void, 
+   filter :(category: string) => void
+}) {
   // ! States
-  const { products, loading, error, search, filter } = useProducts();
   const {
     productsToShow,
     actualPage,
@@ -29,6 +37,7 @@ export default function ProductsTable() {
       <div className="flex flex-col gap-5">
         <SearchBar search={search} filter={filter} />
         <ProductTable
+          Open={Open}
           error={error as ErrorType}
           loading={loading}
           header={[

@@ -58,49 +58,29 @@ export const KPIsDatas = [
 ];
 
 export const Users = [
-  {
-    id: "0",
-    image: "/",
-    name: "Emily Johnson",
-    email: "emily.johnson@example.com",
-    location: "United States",
-    phone_number: "+237 612 345 678",
-    entreprise: "XYZ Corp",
-  },
-  {
-    id: "1",
-    image: "/",
-    name: "Micheal Williams",
-    email: "micheal.williams@example.com",
-    location: "United States",
-    phone_number: "+237 623 456 789",
-    entreprise: "ABC Inc",
-  },
-  {
-    id: "2",
-    image: "/",
-    name: "James Smith",
-    email: "james.smith@example.com",
-    location: "Canada",
-    phone_number: "+237 611 223 344",
-    entreprise: "Smith LLC",
-  },
-  {
-    id: "3",
-    image: "/",
-    name: "Sarah Devis",
-    email: "sarah.devis@example.com",
-    location: "United kingdom",
-    phone_number: "+237 612 345 678",
-    entreprise: "devis Ltd",
-  },
-  {
-    id: "4",
-    image: "/",
-    name: "David Brown",
-    email: "david.brown@example.com",
-    location: "Australia",
-    phone_number: "+237 622 334 455",
-    entreprise: "Brown Corp",
-  },
+ {
+      id: 1,
+      firstName: "Emily",
+      lastName: "Johnson",
+      maidenName: "Smith",
+      age: 29,
+      gender: "female",
+      email: "emily.johnson@x.dummyjson.com",
+      phone: "+81 965-431-3024",
+      username: "emilys",
+      password: "emilyspass",
+      birthDate: "1996-5-30",
+      image: "https://dummyjson.com/icon/emilys/128",
+      bloodGroup: "O-",
+      height: 193.24,
+      weight: 63.16,
+      eyeColor: "Green",
+      address: {
+        
+        country: "United States"
+      },
+      company: {
+        name: "Dooley, Kozey and Cronin",
+      },
+    },
 ];

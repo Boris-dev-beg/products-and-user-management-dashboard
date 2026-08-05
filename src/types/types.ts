@@ -13,10 +13,17 @@ export type ProductsResult = { products: Product[] };
 
 export type User = {
   id: string;
+  firstName: string;
+  lastName: string;
   image: string;
-  name: string;
   email: string;
-  location: string;
-  phone_number: string;
-  entreprise: string;
+  address: {
+    country: string;
+  };
+  phone: string;
+  company: {
+    name: string;
+  };
 };
+
+export type UserResult = { users: User[] };

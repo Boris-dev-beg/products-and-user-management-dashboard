@@ -1,6 +1,6 @@
 import ky from "ky";
 
-export const apiProducts = ky.create({
+export const api = ky.create({
   prefix: "https://dummyjson.com/",
 });
 
