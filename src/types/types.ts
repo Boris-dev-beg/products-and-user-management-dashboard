@@ -7,6 +7,9 @@ export type Product = {
   stock: number;
   brand: string;
 };
+export type ProductsResult = { products: Product[] };
+
+
 export type User = {
   id: string;
   image: string;
