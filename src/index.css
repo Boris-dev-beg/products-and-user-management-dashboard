@@ -100,6 +100,6 @@
     @apply p-1.5 text-primary hover:bg-kpi-blue-bg rounded-md;
   }
   .table-td {
-    @apply p-3 text-sm text-body;
+    @apply p-3 text-sm text-center text-body;
   }
 }

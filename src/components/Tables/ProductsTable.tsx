@@ -6,10 +6,11 @@ import { TabFooter } from "../common/TabFooter";
 import useProducts from "../../hooks/useProducts";
 import type { ErrorType } from "../Errors/types/error.type";
 import usePagination from "../../hooks/usePagination";
+import { useState } from "react";
 
 export default function ProductsTable() {
   // ! States
-  const { products, loading, error } = useProducts();
+  const { products, loading, error, search, filter } = useProducts();
   const {
     productsToShow,
     actualPage,
@@ -26,7 +27,7 @@ export default function ProductsTable() {
     <div className="flex flex-col gap-4 px-6 py-3 bg-card-bg rounded-card">
       <h1 className="font-semibold text-xl">Products</h1>
       <div className="flex flex-col gap-5">
-        <SearchBar />
+        <SearchBar search={search} filter={filter} />
         <ProductTable
           error={error as ErrorType}
           loading={loading}
@@ -42,7 +43,7 @@ export default function ProductsTable() {
           body={productsToShow}
         />
         <TabFooter
-          ChangePage={(nbre : number) => setActualPage(nbre)}
+          ChangePage={(nbre: number) => setActualPage(nbre)}
           actualPage={actualPage}
           numberOfPages={numberOfPages}
           Next={GotoNextPage}
@@ -53,17 +54,42 @@ export default function ProductsTable() {
   );
 }
 
-const SearchBar = () => {
+const SearchBar = ({
+  search,
+  filter,
+}: {
+  search: (name: string) => void;
+  filter: (cat: string) => void;
+}) => {
+  // ! States
+  const [searchValue, setSearchValue] = useState<string>("");
+
+  // ! Functions
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchValue(value);
+    search(value);
+  };
+  const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const value = e.target.value;
+    if (value !== "all") {
+      filter(value);
+    } else {
+      window.location.reload();
+    }
+  };
+
+  // ! Render
   return (
-    <form action="#" className="flex gap-8 w-full">
-      <SearchInput />
-      <FilterInput />
+    <div className="flex gap-8 w-full">
+      <SearchInput searchValue={searchValue} handleChange={handleChange} />
+      <FilterInput handleCategoryChange={handleCategoryChange} />
       <Button btnType="primary">
         <>
           <Plus />
           <h2 className="text-nowrap">Add Product</h2>
         </>
       </Button>
-    </form>
+    </div>
   );
 };

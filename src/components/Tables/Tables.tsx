@@ -53,7 +53,14 @@ const Body = ({ body }: { body: Product[] }) => {
       {body.map((prod, index) => (
         <tr key={index} className="table-row_ ">
           <td className="table-td">
-            <img src={prod.images} alt={prod.title} className="table-image" />
+            <img
+              src={prod.images}
+              onError={(e) => {
+                e.currentTarget.src = "/default_image.png";
+              }}
+              alt={prod.title}
+              className="table-image"
+            />
           </td>
           <td className="table-td">{prod.title}</td>
           <td className="table-td">{prod.category}</td>

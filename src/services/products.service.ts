@@ -1,14 +1,14 @@
 import { del, get, post, put } from "../api/http";
 import type { Product, ProductsResult } from "../types/types";
 
-export const productsSercice = {
+export const productsService = {
   async getAll() {
     // ? Get all products
     return get<ProductsResult>("products");
   },
-  async getOne(id: string) {
+  async getOne(id: number) {
     // ? Get a single products
-    return get<{product: Product}>(`products/${id}`);
+    return get<{ product: Product }>(`products/${id}`);
   },
   async search(search: string) {
     // ? Seach a products
@@ -16,7 +16,7 @@ export const productsSercice = {
   },
   async getCategories() {
     // ? Get all categories
-    return get<ProductsResult>("products/category-list");
+    return get<string[]>("products/category-list");
   },
   async sortByCategory(category: string) {
     // ? Get a products by his category
@@ -28,12 +28,12 @@ export const productsSercice = {
     return post<ProductsResult>("products/add", data);
   },
 
-  async put(id: string, data: Product) {
+  async put(id: number, data: Product) {
     // ? Create a product
     return put<ProductsResult>(`products/${id}`, data);
   },
 
-  async delete(id: string) {
+  async delete(id: number) {
     // ? Create a product
     return del<ProductsResult>(`products/${id}`);
   },

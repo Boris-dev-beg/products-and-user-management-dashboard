@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../types/types";
-import { productsSercice } from "../services/products.service";
+import { productsService } from "../services/products.service";
 import type { ErrorType } from "../components/Errors/types/error.type";
 
 export default function useProducts() {
   // ! States
   const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
   const [product, setProduct] = useState<Product>();
 
   const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<ErrorType>();
+  const [error, setError] = useState<ErrorType | null>(null);
 
   // ! Functions
   // ? Fetch All Products
@@ -18,36 +18,40 @@ export default function useProducts() {
     async function fetchProducts() {
       try {
         setLoading(true);
-        const response = await productsSercice.getAll();
-        const categoriesResponse = await productsSercice.getCategories();
+        const response = await productsService.getAll();
+        const categoriesResponse = await productsService.getCategories();
 
         setProducts(response.products);
-        setCategories(categoriesResponse.products);
+        setCategories(categoriesResponse);
 
         setLoading(false);
       } catch (err) {
-        setTimeout(() => {
-          setError(err as ErrorType);
-        }, 10000);
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
       }
     }
     fetchProducts();
   }, []);
 
   // ? Search a product by name
-  const search = (name: string) => {
+  const search = (searchTerm: string) => {
     async function searchProducts() {
       try {
         setLoading(true);
-        const response = await productsSercice.search(name);
+        setError(null);
 
-        setProducts(response.products);
+        const response = await productsService.search(searchTerm);
 
-        setLoading(false);
+        const strictlyFilteredProducts = response.products.filter((product) =>
+          product.title.toLowerCase().includes(searchTerm.toLowerCase()),
+        );
+
+        setProducts([...strictlyFilteredProducts]);
       } catch (err) {
-        setTimeout(() => {
-          setError(err as ErrorType);
-        }, 10000);
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
       }
     }
     searchProducts();
@@ -58,33 +62,33 @@ export default function useProducts() {
     async function searchProducts() {
       try {
         setLoading(true);
-        const response = await productsSercice.sortByCategory(category);
+        const response = await productsService.sortByCategory(category);
 
         setProducts(response.products);
 
         setLoading(false);
       } catch (err) {
-        setTimeout(() => {
-          setError(err as ErrorType);
-        }, 10000);
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
       }
     }
     searchProducts();
   };
 
   // ? Get a single Product
-  const getOne = (id: string) => {
+  const getOne = (id: number) => {
     async function fetchProduct() {
       try {
         setLoading(true);
-        const response = await productsSercice.getOne(id);
+        const response = await productsService.getOne(id);
 
         setProduct(response.product);
         setLoading(false);
       } catch (err) {
-        setTimeout(() => {
-          setError(err as ErrorType);
-        }, 10000);
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
       }
     }
     fetchProduct();
@@ -95,55 +99,55 @@ export default function useProducts() {
     async function fetchProduct() {
       try {
         setLoading(true);
-        const response = await productsSercice.post(product);
+        const response = await productsService.post(product);
 
         console.log(response.products);
         setLoading(false);
       } catch (err) {
-        setTimeout(() => {
-          setError(err as ErrorType);
-        }, 10000);
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
       }
     }
     fetchProduct();
   };
 
   // ? Update a Product
-  const updateProduct = (id: string, product: Product) => {
+  const updateProduct = (id: number, product: Product) => {
     async function fetchProduct() {
       try {
         setLoading(true);
-        const response = await productsSercice.put(id, product);
+        const response = await productsService.put(id, product);
 
         console.log(response.products);
         setLoading(false);
       } catch (err) {
-        setTimeout(() => {
-          setError(err as ErrorType);
-        }, 10000);
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
       }
     }
     fetchProduct();
   };
 
   // ? Delete a Product
-  const deleteProduct = (id: string) => {
+  const deleteProduct = (id: number) => {
     async function fetchProduct() {
       try {
         setLoading(true);
-        const response = await productsSercice.delete(id);
+        const response = await productsService.delete(id);
 
         console.log(response.products);
         setLoading(false);
       } catch (err) {
-        setTimeout(() => {
-          setError(err as ErrorType);
-        }, 10000);
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
       }
     }
     fetchProduct();
   };
-
+  console.log("Products:", products);
   // ! Render
   return {
     product,

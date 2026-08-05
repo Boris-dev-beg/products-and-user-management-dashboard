@@ -6,9 +6,10 @@ export type Product = {
   price: number;
   stock: number;
   brand: string;
+  warrantyInformation: string;
+  description: string;
 };
 export type ProductsResult = { products: Product[] };
-
 
 export type User = {
   id: string;

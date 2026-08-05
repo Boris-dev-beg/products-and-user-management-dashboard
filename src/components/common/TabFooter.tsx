@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { SmallButton } from "./Buttons";
 
 export const TabFooter = ({
   actualPage,
@@ -12,7 +11,7 @@ export const TabFooter = ({
   numberOfPages: number;
   Next: () => void;
   Prev: () => void;
-  ChangePage: (b : number) => void;
+  ChangePage: (b: number) => void;
 }) => {
   return (
     <div className="w-full flex gap-4 justify-between items-center">
@@ -26,32 +25,6 @@ export const TabFooter = ({
         Prev={Prev}
         ChangePage={ChangePage}
       />
-    </div>
-  );
-};
-
-const Temp = () => {
-  return (
-    <div className="flex gap-4">
-      {/* Directon btn */}
-      <SmallButton onClick={Prev}>
-        <ChevronLeft />
-      </SmallButton>
-
-      {/* Number */}
-      <SmallButton isActive>1</SmallButton>
-      <SmallButton>2</SmallButton>
-      <SmallButton>3</SmallButton>
-
-      {/*  Dots */}
-      <SmallButton>...</SmallButton>
-      {/* Numbers */}
-      <SmallButton>20</SmallButton>
-
-      {/* Directoni Btn */}
-      <SmallButton onClick={Next}>
-        <ChevronRight />
-      </SmallButton>
     </div>
   );
 };
@@ -72,11 +45,11 @@ const Pagination = ({
   // ! Fonctions pour les numeros de page avec les "..."
   const getPages = () => {
     const pages = [];
-    const maxBtn = 7;
+    const maxBtn = 4;
 
     if (numberOfPages <= maxBtn) {
       // ? Si peu de pages, Tout afficher
-      for (let i = 1; i < numberOfPages; i++) pages.push(i);
+      for (let i = 1; i <= numberOfPages; i++) pages.push(i);
     } else {
       pages.push(1);
 

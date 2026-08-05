@@ -1,17 +1,26 @@
 import { Search } from "lucide-react";
 import useProducts from "../../hooks/useProducts";
+import type React from "react";
 
-export function SearchInput() {
-  const { search: setSearch } = useProducts();
+export function SearchInput({
+  searchValue,
+  handleChange,
+}: {
+  searchValue: string;
+  handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}) {
   return (
     <div className="input-search-container w-2/3">
-      <span className="input-search-icon-container cursor-pointer z-50">
-        <Search className="" />
-      </span>
+      <button
+        disabled={searchValue === ""}
+        className="input-search-icon-container text-heading disabled:text-body cursor-pointer z-50 disabled:cursor-default"
+      >
+        <Search />
+      </button>
       <input
-        type="search"
-        name="q"
-        onChange={(e) => setSearch(e.target.value)}
+        type="text"
+        onChange={handleChange}
+        value={searchValue}
         className="input w-full pl-12 pr-4"
         placeholder="Search by name..."
       />
@@ -19,20 +28,24 @@ export function SearchInput() {
   );
 }
 
-export function FilterInput() {
-  const { categories, filter } = useProducts();
+export function FilterInput({
+  handleCategoryChange,
+}: {
+  handleCategoryChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
+}) {
+  const { categories } = useProducts();
   console.log(categories);
 
   return (
     <select
-      onChange={(e) => filter(e.target.value)}
+      onChange={handleCategoryChange}
       name="cat"
-      className="input text-muted w-1/3"
+      className="input text-muted w-1/3 capitalize"
     >
       <option value="all">All categories</option>
       {categories.map((cat, index) => (
-        <option value="category_value" key={index}>
-          category name
+        <option value={cat} key={index}>
+          {cat}
         </option>
       ))}
     </select>
