@@ -1,6 +1,7 @@
 import KPIsCard from "../../components/cards/KPIsCard";
 import { KPIsDatas } from "../../Data/Mock_dashboard_data";
 import ProductsTable from "../../components/Tables/ProductsTable";
+import UsersTable from "../../components/Tables/UsersTable";
 
 export default function Dashboard() {
   return (
@@ -23,7 +24,7 @@ export default function Dashboard() {
         {/* Products */}
         <ProductsTable />
         {/* Users */}
-        <div></div>
+        <UsersTable />
       </div>
     </>
   );

@@ -20,12 +20,14 @@ export function Button({
 export function SmallButton({
   children,
   isActive,
+  onClick
 }: {
   children: React.ReactNode;
   isActive?: boolean;
+  onClick?: () => void
 }) {
   return (
-    <button className={`${isActive ? "btn-primary" : "btn-outline"} text-sm w-fit active:scale-95 shadow-none`}>
+    <button onClick={onClick} className={`${isActive ? "btn-primary" : "btn-outline"} text-sm w-fit active:scale-95 shadow-none`}>
       {children}
     </button>
   );

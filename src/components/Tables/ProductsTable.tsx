@@ -1,31 +1,56 @@
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
-import { Button, SmallButton } from "../common/Buttons";
+import { Plus } from "lucide-react";
+import { Button } from "../common/Buttons";
 import { FilterInput, SearchInput } from "../common/Inputs";
-import { Products } from "../../Data/Mock_dashboard_data";
-import Table from "./Tables";
+import { ProductTable } from "./Tables";
+import { TabFooter } from "../common/TabFooter";
+import useProducts from "../../hooks/useProducts";
+import type { ErrorType } from "../Errors/types/error.type";
+import usePagination from "../../hooks/usePagination";
 
 export default function ProductsTable() {
+  // ! States
+  const { products, loading, error } = useProducts();
+  const {
+    productsToShow,
+    actualPage,
+    numberOfPages,
+    GotoNextPage,
+    GoToPreviousPage,
+    setActualPage,
+  } = usePagination(products, 5);
+
+  // ! Functions
+
+  // ! Render
   return (
     <div className="flex flex-col gap-4 px-6 py-3 bg-card-bg rounded-card">
-              <h1 className="font-semibold text-xl">Products</h1>
-              <div className="flex flex-col gap-5">
-                <SearchBar />
-                <Table
-                  header={[
-                    "Image",
-                    "Name",
-                    "Category",
-                    "Prix",
-                    "Stock",
-                    "Marque",
-                    "Actions",
-                  ]}
-                  body={Products}
-                />
-                <TabFooter />
-              </div>
-            </div>
-  )
+      <h1 className="font-semibold text-xl">Products</h1>
+      <div className="flex flex-col gap-5">
+        <SearchBar />
+        <ProductTable
+          error={error as ErrorType}
+          loading={loading}
+          header={[
+            "Image",
+            "Name",
+            "Category",
+            "Price",
+            "Stock",
+            "Brand",
+            "Actions",
+          ]}
+          body={productsToShow}
+        />
+        <TabFooter
+          ChangePage={(nbre : number) => setActualPage(nbre)}
+          actualPage={actualPage}
+          numberOfPages={numberOfPages}
+          Next={GotoNextPage}
+          Prev={GoToPreviousPage}
+        />
+      </div>
+    </div>
+  );
 }
 
 const SearchBar = () => {
@@ -42,33 +67,3 @@ const SearchBar = () => {
     </form>
   );
 };
-
-const TabFooter = () => {
-  return (
-    <div className="w-full flex gap-4 justify-between items-center">
-      <h2 className="text-muted text-sm">Page 1 sur 20</h2>
-      <div className="flex gap-4">
-        {/* Directon btn */}
-        <SmallButton>
-          <ChevronLeft />
-        </SmallButton>
-
-        {/* Number */}
-        <SmallButton isActive>1</SmallButton>
-        <SmallButton>2</SmallButton>
-        <SmallButton>3</SmallButton>
-
-        {/*  Dots */}
-        <SmallButton>...</SmallButton>
-        {/* Numbers */}
-        <SmallButton>20</SmallButton>
-
-        {/* Directoni Btn */}
-        <SmallButton>
-          <ChevronRight />
-        </SmallButton>
-      </div>
-    </div>
-  );
-};
-
