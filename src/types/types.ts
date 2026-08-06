@@ -27,3 +27,9 @@ export type User = {
 };
 
 export type UserResult = { users: User[] };
+
+export type Categorie = {
+  slug: string;
+  name: string;
+  url: string;
+};

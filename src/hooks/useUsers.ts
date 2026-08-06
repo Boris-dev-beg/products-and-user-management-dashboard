@@ -14,7 +14,7 @@ export default function useUsers() {
     const fetch = () => {
       async function fetchUSer() {
         try {
-          setLoading(false);
+          setLoading(true);
           const response = await usersService.getAll();
 
           const newUsers = response.users;

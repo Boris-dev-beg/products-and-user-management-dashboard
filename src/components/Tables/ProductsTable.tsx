@@ -9,14 +9,23 @@ import { useState } from "react";
 import type { Product } from "../../types/types";
 
 export default function ProductsTable({
-  Open, products, loading, error, search, filter 
+  Open,
+  OpenForm,
+  products,
+  loading,
+  error,
+  deleteProduct,
+  search,
+  filter,
 }: {
+  deleteProduct: (id: number) => void;
+  OpenForm: (id: number) => void;
   Open: (id: number) => void;
-   products: Product[], 
-   loading:  boolean, 
-   error: ErrorType | null, 
-   search:(searchTerm: string) => void, 
-   filter :(category: string) => void
+  products: Product[];
+  loading: boolean;
+  error: ErrorType | null;
+  search: (searchTerm: string) => void;
+  filter: (category: string) => void;
 }) {
   // ! States
   const {
@@ -38,8 +47,10 @@ export default function ProductsTable({
         <SearchBar search={search} filter={filter} />
         <ProductTable
           Open={Open}
+          OpenForm={OpenForm}
           error={error as ErrorType}
           loading={loading}
+          deleteProduct={deleteProduct}
           header={[
             "Image",
             "Name",

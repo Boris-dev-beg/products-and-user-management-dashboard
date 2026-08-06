@@ -1,8 +1,10 @@
 import { ChevronRight, Eye, Pen, Trash2 } from "lucide-react";
 import type { Product, User } from "../../types/types";
 import Products_loading from "../Loading/products.loading";
-import Products_errors from "../Errors/products.errors";
+import Errors from "../Errors/errors";
 import type { ErrorType } from "../Errors/types/error.type";
+import User_loading from "../Loading/user.loading";
+
 // ! PRODUCTS TABLE
 export function ProductTable({
   header,
@@ -10,7 +12,11 @@ export function ProductTable({
   loading,
   error,
   Open,
+  OpenForm,
+  deleteProduct,
 }: {
+  deleteProduct: (id: number) => void;
+  OpenForm: (id: number) => void;
   error: ErrorType;
   loading: boolean;
   header: string[];
@@ -25,12 +31,17 @@ export function ProductTable({
       <tbody>
         {error ? (
           <tr>
-            <Products_errors error={error} />
+            <Errors error={error} />
           </tr>
         ) : loading ? (
           <Products_loading />
         ) : (
-          <Body body={body} Open={Open} />
+          <Body
+            deleteProduct={deleteProduct}
+            body={body}
+            Open={Open}
+            OpenForm={OpenForm}
+          />
         )}
       </tbody>
     </table>
@@ -52,10 +63,18 @@ const Header = ({ header }: { header: string[] }) => {
 const Body = ({
   body,
   Open,
+  OpenForm,
+  deleteProduct,
 }: {
+  deleteProduct: (id: number) => void;
+  OpenForm: (id: number) => void;
   body: Product[];
   Open: (id: number) => void;
 }) => {
+  const handleDelete = (id: number) => {
+    const isConfirm = confirm(`Voulez-vous supprimer le produits d'ID: ${id}`);
+    if (isConfirm) deleteProduct(id);
+  };
   return (
     <>
       {body.map((prod, index) => (
@@ -81,8 +100,14 @@ const Body = ({
                 className="btn-outline text-primary"
                 onClick={() => Open(prod.id)}
               />
-              <Pen className="btn-outline text-primary" />
-              <Trash2 className="btn-outline hover:text-danger-hover text-danger" />
+              <Pen
+                onClick={() => OpenForm(prod.id)}
+                className="btn-outline text-primary"
+              />
+              <Trash2
+                onClick={() => handleDelete(prod.id)}
+                className="btn-outline hover:text-danger-hover text-danger"
+              />
             </span>
           </td>
         </tr>
@@ -101,16 +126,15 @@ export function UserTable({
   error: ErrorType;
   loading: boolean;
 }) {
-  console.log("Users:", Users)
   return (
     <table>
       <tbody>
         {error ? (
           <tr>
-            <Products_errors error={error} />
+            <Errors error={error} />
           </tr>
         ) : loading ? (
-          <Products_loading />
+          <User_loading />
         ) : (
           <BodyUser users={Users} />
         )}
@@ -123,43 +147,38 @@ const BodyUser = ({ users }: { users: User[] }) => {
   return (
     <>
       {users.map((user, index) => (
-        <TableRow user={user} key={index} />
+        <tr className="table-row_ *:py-4" key={index}>
+          <td className="table-td">
+            <div className="flex items-center gap-4 w-full">
+              <span className="rounded-full overflow-hidden size-18 border">
+                <img
+                  src={user.image}
+                  alt={user.firstName}
+                  className="object-cover size-full"
+                />
+              </span>
+              <div className="flex flex-col gap-1">
+                <h2 className="font-semibold text-lg text-heading">
+                  {user.firstName} {user.lastName}
+                </h2>
+                <p>{user.email}</p>
+                <p>{user.address.country}</p>
+              </div>
+            </div>
+          </td>
+          <td className="table-td">
+            <div className="flex flex-col gap-1 justify-center my-auto">
+              <h2>{user.phone}</h2>
+              <p>{user.company.name}</p>
+            </div>
+          </td>
+          <td className="table-td">
+            <span className="flex items-center justify-center hover:bg-muted/20 rounded-btn p-1 active:scale-95 w-fit">
+              <ChevronRight />
+            </span>
+          </td>
+        </tr>
       ))}
     </>
-  );
-};
-const TableRow = ({ user }: { user: User }) => {
-  return (
-    <tr className="table-row_ *:py-4">
-      <td className="table-td">
-        <div className="flex items-center gap-4 w-full">
-          <span className="rounded-full overflow-hidden size-18 border">
-            <img
-              src={user.image}
-              alt={user.firstName}
-              className="object-cover size-full"
-            />
-          </span>
-          <div className="flex flex-col gap-1">
-            <h2 className="font-semibold text-lg text-heading">
-              {user.firstName} {user.lastName}
-            </h2>
-            <p>{user.email}</p>
-            <p>{user.address.country}</p>
-          </div>
-        </div>
-      </td>
-      <td className="table-td">
-        <div className="flex flex-col gap-1 justify-center my-auto">
-          <h2>{user.phone}</h2>
-          <p>{user.company.name}</p>
-        </div>
-      </td>
-      <td className="table-td">
-        <span className="flex items-center justify-center hover:bg-muted/20 rounded-btn p-1 active:scale-95 w-fit">
-          <ChevronRight />
-        </span>
-      </td>
-    </tr>
   );
 };

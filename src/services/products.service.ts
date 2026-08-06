@@ -1,4 +1,5 @@
 import { del, get, post, put } from "../api/http";
+import type { ProductSchemaType } from "../schemas/schemas";
 import type { Product, ProductsResult } from "../types/types";
 
 export const productsService = {
@@ -28,8 +29,8 @@ export const productsService = {
     return post<ProductsResult>("products/add", data);
   },
 
-  async put(id: number, data: Product) {
-    // ? Create a product
+  async put(id: number, data: ProductSchemaType) {
+    // ? Update a product
     return put<ProductsResult>(`products/${id}`, data);
   },
 

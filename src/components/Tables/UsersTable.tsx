@@ -1,11 +1,19 @@
 import usePagination from "../../hooks/usePagination";
-import useUsers from "../../hooks/useUsers";
+import type { User } from "../../types/types";
 import { TabFooter } from "../common/TabFooter";
+import type { ErrorType } from "../Errors/types/error.type";
 import { UserTable } from "./Tables";
 
-export default function UsersTable() {
+export default function UsersTable({
+  users,
+  loading,
+  error,
+}: {
+  users: User[];
+  loading: boolean;
+  error: ErrorType;
+}) {
   // ! States
-  const { users, loading, error } = useUsers();
   const {
     productsToShow,
     actualPage,

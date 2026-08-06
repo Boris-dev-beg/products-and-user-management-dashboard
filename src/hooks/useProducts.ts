@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Product } from "../types/types";
 import { productsService } from "../services/products.service";
 import type { ErrorType } from "../components/Errors/types/error.type";
+import type { ProductSchemaType } from "../schemas/schemas";
 
 export default function useProducts() {
   // ! States
@@ -114,7 +115,7 @@ export default function useProducts() {
   };
 
   // ? Update a Product
-  const updateProduct = (id: number, product: Product) => {
+  const updateProduct = (id: number, product: ProductSchemaType) => {
     async function fetchProduct() {
       try {
         setLoading(true);
@@ -148,7 +149,7 @@ export default function useProducts() {
     }
     fetchProduct();
   };
-  console.log("Products:", products);
+  
   // ! Render
   return {
     product,

@@ -34,7 +34,6 @@ export function FilterInput({
   handleCategoryChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
 }) {
   const { categories } = useProducts();
-  console.log(categories);
 
   return (
     <select
