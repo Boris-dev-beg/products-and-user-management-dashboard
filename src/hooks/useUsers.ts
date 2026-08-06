@@ -6,6 +6,7 @@ import { usersService } from "../services/user.service";
 export default function useUsers() {
   // ! states
   const [users, setUsers] = useState<User[]>([] as User[]);
+  const [user, setUser] = useState<User>({} as User);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<ErrorType>(null as unknown as ErrorType);
 
@@ -29,6 +30,22 @@ export default function useUsers() {
     };
     fetch();
   }, []);
+
+  const getUser = (id: number) => {
+    async function fetchUser() {
+      try {
+        setLoading(true);
+        const response = await usersService.getOne(id);
+
+        setUser(response);
+      } catch (err) {
+        setError(err as ErrorType);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchUser();
+  };
   // ! Render
-  return { users, loading, error };
+  return { users, user, getUser, loading, error };
 }

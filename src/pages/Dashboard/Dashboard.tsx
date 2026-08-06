@@ -10,11 +10,13 @@ import useCategories from "../../hooks/useCategories";
 import type { Categorie, Product, User } from "../../types/types";
 import type { ErrorType } from "../../components/Errors/types/error.type";
 import { BoxesIcon, ScanBox, Users2 } from "lucide-react";
+import UserDescription from "./Users/UserDescription";
 
 export default function Dashboard() {
   // ! States
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
+  const [showUserInfos, setShowUserInfos] = useState(false);
   const {
     product,
     products,
@@ -26,18 +28,27 @@ export default function Dashboard() {
     updateProduct,
     deleteProduct,
   } = useProducts();
-  const { users, loading: userLoading, error: userError } = useUsers();
+  const {
+    users,
+    user,
+    getUser,
+    loading: userLoading,
+    error: userError,
+  } = useUsers();
   const { categories, loading: catLoading, error: catError } = useCategories();
 
   // ! Functions
   const handleOpen = (id: number) => {
-    setIsOpen(true);
     getOne(id);
+    setIsOpen(true);
   };
   const handleOpenForm = (id: number) => {
-    setIsOpenForm(true);
     getOne(id);
-    console.log("ID:", id);
+    setIsOpenForm(true);
+  };
+  const handleShowUserInfos = (id: number) => {
+    getUser(id);
+    setShowUserInfos(true);
   };
 
   // ! Render
@@ -70,6 +81,10 @@ export default function Dashboard() {
         />
       )}
 
+      {/* User infos */}
+      {showUserInfos && (
+        <UserDescription user={user} close={() => setShowUserInfos(false)} />
+      )}
       <div className="flex flex-col gap-4 w-full h-full">
         {/* Products */}
         <ProductsTable
@@ -83,7 +98,7 @@ export default function Dashboard() {
           OpenForm={handleOpenForm}
         />
         {/* Users */}
-        <UsersTable users={users} loading={userLoading} error={userError} />
+        <UsersTable users={users} loading={userLoading} error={userError} ShowInfos={handleShowUserInfos} />
       </div>
     </>
   );

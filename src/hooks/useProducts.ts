@@ -81,8 +81,6 @@ export default function useProducts() {
   const getOne = (id: number) => {
     async function fetchProduct() {
       try {
-        setLoading(true);
-        setError(null);
         const response = await productsService.getOne(id);
 
         setProduct(response);

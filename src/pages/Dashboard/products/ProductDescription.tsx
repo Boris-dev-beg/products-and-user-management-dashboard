@@ -1,5 +1,6 @@
-import { X } from "lucide-react";
 import type { Product } from "../../../types/types";
+import Header from "../../../components/Layouts/common/Header";
+import PopUp_layout from "../../../components/Layouts/common/PopUp_layout";
 
 export default function ProductDescription({
   close,
@@ -9,9 +10,9 @@ export default function ProductDescription({
   close: () => void;
 }) {
   return (
-    <section className="w-screen h-screen fixed flex items-center justify-center bg-heading/50 inset-0 z-50">
-      <div className="w-3/4 h-[95vh] rounded-card bg-card-bg flex flex-col p-6">
-        <Header close={close} />
+    <PopUp_layout>
+      <>
+        <Header title="Product Details" close={close} />
         <div className="flex gap-4 py-4 h-full w-full">
           <ImageZone image={product.images} />
           <DescriptionZone product={product} />
@@ -19,24 +20,10 @@ export default function ProductDescription({
         <div className="flex w-full border-t border-border pt-2">
           <button className="btn-outline ml-auto">Modify</button>
         </div>
-      </div>
-    </section>
+      </>
+    </PopUp_layout>
   );
 }
-
-const Header = ({ close }: { close: () => void }) => {
-  return (
-    <div className="flex items-center w-full py-2 relative">
-      <h1 className="font-semibold text-2xl mr-auto">Product details</h1>
-      <button
-        onClick={close}
-        className="absolute right-0 -top-4 hover:bg-muted/20 text-heading rounded-md p-2"
-      >
-        <X />
-      </button>
-    </div>
-  );
-};
 
 const ImageZone = ({ image }: { image: string }) => {
   return (
@@ -56,7 +43,7 @@ const DescriptionZone = ({ product }: { product: Product }) => {
     price: product.price,
     stock: product.stock,
     warrantyInformation: product.warrantyInformation,
-    Description: product.description
+    Description: product.description,
   };
   const Tab = Object.entries(Prod);
   return (

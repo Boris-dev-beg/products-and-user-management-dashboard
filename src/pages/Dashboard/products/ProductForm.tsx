@@ -1,4 +1,3 @@
-import { X } from "lucide-react";
 import type { Product } from "../../../types/types";
 import { useForm } from "react-hook-form";
 import {
@@ -7,6 +6,7 @@ import {
 } from "../../../schemas/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
+import Header from "../../../components/Layouts/common/Header";
 
 export default function ProductForm({
   close,
@@ -55,7 +55,7 @@ export default function ProductForm({
         onSubmit={handleSubmit(OnSubmit)}
         className="w-2/4 h-[90vh] rounded-card bg-card-bg flex flex-col p-6"
       >
-        <Header close={close} />
+        <Header title="Edit the product" close={close} />
         <div className="grid grid-cols-2 gap-4 py-4 w-full">
           <Container label="Product name">
             <>
@@ -105,21 +105,6 @@ export default function ProductForm({
     </section>
   );
 }
-
-const Header = ({ close }: { close: () => void }) => {
-  return (
-    <div className="flex items-center w-full py-2 relative">
-      <h1 className="font-semibold text-2xl mr-auto">Edit the product</h1>
-      <button
-        type="button"
-        onClick={close}
-        className="absolute right-0 -top-4 hover:bg-muted/20 text-heading rounded-md p-2"
-      >
-        <X />
-      </button>
-    </div>
-  );
-};
 
 const Container = ({
   children,

@@ -12,7 +12,7 @@ export type Product = {
 export type ProductsResult = { products: Product[] };
 
 export type User = {
-  id: string;
+  id: number;
   firstName: string;
   lastName: string;
   image: string;

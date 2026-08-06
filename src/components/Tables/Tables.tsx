@@ -121,7 +121,9 @@ export function UserTable({
   Users,
   error,
   loading,
+  ShowInfos,
 }: {
+  ShowInfos: (id: number) => void;
   Users: User[];
   error: ErrorType;
   loading: boolean;
@@ -136,14 +138,20 @@ export function UserTable({
         ) : loading ? (
           <User_loading />
         ) : (
-          <BodyUser users={Users} />
+          <BodyUser users={Users} ShowInfos={ShowInfos} />
         )}
       </tbody>
     </table>
   );
 }
 
-const BodyUser = ({ users }: { users: User[] }) => {
+const BodyUser = ({
+  users,
+  ShowInfos,
+}: {
+  ShowInfos: (id: number) => void;
+  users: User[];
+}) => {
   return (
     <>
       {users.map((user, index) => (
@@ -173,9 +181,9 @@ const BodyUser = ({ users }: { users: User[] }) => {
             </div>
           </td>
           <td className="table-td">
-            <span className="flex items-center justify-center hover:bg-muted/20 rounded-btn p-1 active:scale-95 w-fit">
+            <button onClick={() => ShowInfos(user.id)} className="flex items-center justify-center hover:bg-muted/20 rounded-btn p-1 active:scale-95 w-fit">
               <ChevronRight />
-            </span>
+            </button>
           </td>
         </tr>
       ))}

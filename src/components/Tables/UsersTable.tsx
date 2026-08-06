@@ -8,7 +8,9 @@ export default function UsersTable({
   users,
   loading,
   error,
+  ShowInfos,
 }: {
+  ShowInfos: (id: number) => void;
   users: User[];
   loading: boolean;
   error: ErrorType;
@@ -32,7 +34,7 @@ export default function UsersTable({
           {/* <SearchInput /> */}
         </form>
       </div>
-      <UserTable Users={productsToShow} error={error} loading={loading} />
+      <UserTable Users={productsToShow} error={error} loading={loading} ShowInfos={ShowInfos} />
       <TabFooter
         ChangePage={(nbre: number) => setActualPage(nbre)}
         actualPage={actualPage}
