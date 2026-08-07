@@ -11,6 +11,7 @@ import type { Product } from "../../types/types";
 export default function ProductsTable({
   Open,
   OpenForm,
+  OpenFormAdd,
   products,
   loading,
   error,
@@ -18,6 +19,7 @@ export default function ProductsTable({
   search,
   filter,
 }: {
+  OpenFormAdd: () => void;
   deleteProduct: (id: number) => void;
   OpenForm: (id: number) => void;
   Open: (id: number) => void;
@@ -44,7 +46,7 @@ export default function ProductsTable({
     <div className="flex flex-col gap-4 px-6 py-3 bg-card-bg rounded-card">
       <h1 className="font-semibold text-xl">Products</h1>
       <div className="flex flex-col gap-5">
-        <SearchBar search={search} filter={filter} />
+        <SearchBar OpenFormAdd={OpenFormAdd} search={search} filter={filter} />
         <ProductTable
           Open={Open}
           OpenForm={OpenForm}
@@ -77,7 +79,9 @@ export default function ProductsTable({
 const SearchBar = ({
   search,
   filter,
+  OpenFormAdd,
 }: {
+  OpenFormAdd: () => void;
   search: (name: string) => void;
   filter: (cat: string) => void;
 }) => {
@@ -104,7 +108,7 @@ const SearchBar = ({
     <div className="flex gap-8 w-full">
       <SearchInput searchValue={searchValue} handleChange={handleChange} />
       <FilterInput handleCategoryChange={handleCategoryChange} />
-      <Button btnType="primary">
+      <Button btnType="primary" OnClick={OpenFormAdd}>
         <>
           <Plus />
           <h2 className="text-nowrap">Add Product</h2>

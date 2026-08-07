@@ -4,18 +4,20 @@ import UsersTable from "../../components/Tables/UsersTable";
 import { useState } from "react";
 import ProductDescription from "./products/ProductDescription";
 import useProducts from "../../hooks/useProducts";
-import ProductForm from "./products/ProductForm";
+import ProductForm from "./products/ProductUpdateForm";
 import useUsers from "../../hooks/useUsers";
 import useCategories from "../../hooks/useCategories";
-import type { Categorie, Product, User } from "../../types/types";
+import type { Product, User } from "../../types/types";
 import type { ErrorType } from "../../components/Errors/types/error.type";
 import { BoxesIcon, ScanBox, Users2 } from "lucide-react";
 import UserDescription from "./Users/UserDescription";
+import ProductAddForm from "./products/ProductAddForm";
 
 export default function Dashboard() {
   // ! States
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
+  const [isOpenFormAdd, setIsOpenFormAdd] = useState(false);
   const [showUserInfos, setShowUserInfos] = useState(false);
   const {
     product,
@@ -25,6 +27,7 @@ export default function Dashboard() {
     search,
     filter,
     getOne,
+    addProduct,
     updateProduct,
     deleteProduct,
   } = useProducts();
@@ -44,6 +47,7 @@ export default function Dashboard() {
   };
   const handleOpenForm = (id: number) => {
     getOne(id);
+    setIsOpen(false);
     setIsOpenForm(true);
   };
   const handleShowUserInfos = (id: number) => {
@@ -69,7 +73,11 @@ export default function Dashboard() {
 
       {/* Form Details */}
       {isOpen && !loading && (
-        <ProductDescription product={product} close={() => setIsOpen(false)} />
+        <ProductDescription
+          openForm={handleOpenForm}
+          product={product}
+          close={() => setIsOpen(false)}
+        />
       )}
 
       {/* Form Update */}
@@ -78,6 +86,14 @@ export default function Dashboard() {
           updateProduct={updateProduct}
           product={product}
           close={() => setIsOpenForm(false)}
+        />
+      )}
+
+      {/* Form Add Product */}
+      {isOpenFormAdd && (
+        <ProductAddForm
+          addProduct={addProduct}
+          close={() => setIsOpenFormAdd(false)}
         />
       )}
 
@@ -96,9 +112,17 @@ export default function Dashboard() {
           filter={filter}
           Open={handleOpen}
           OpenForm={handleOpenForm}
+          OpenFormAdd={() => {
+            setIsOpenFormAdd(true);
+          }}
         />
         {/* Users */}
-        <UsersTable users={users} loading={userLoading} error={userError} ShowInfos={handleShowUserInfos} />
+        <UsersTable
+          users={users}
+          loading={userLoading}
+          error={userError}
+          ShowInfos={handleShowUserInfos}
+        />
       </div>
     </>
   );
@@ -122,7 +146,7 @@ const KPIs = ({
   catLoading: boolean;
   catError: ErrorType;
   users: User[];
-  categories: Categorie[];
+  categories: string[];
   products: Product[];
 }) => {
   const KPIsDatas = [

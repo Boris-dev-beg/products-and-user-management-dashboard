@@ -95,13 +95,13 @@ export default function useProducts() {
   };
 
   // ? Add a Product
-  const addProduct = (product: Product) => {
+  const addProduct = (product: ProductSchemaType) => {
     async function fetchProduct() {
       try {
         setLoading(true);
         const response = await productsService.post(product);
 
-        console.log(response.products);
+        console.log(response);
         setLoading(false);
       } catch (err) {
         setError(err as ErrorType);
@@ -119,7 +119,7 @@ export default function useProducts() {
         setLoading(true);
         const response = await productsService.put(id, product);
 
-        console.log(response.products);
+        console.log(response);
         setLoading(false);
       } catch (err) {
         setError(err as ErrorType);
@@ -137,7 +137,7 @@ export default function useProducts() {
         setLoading(true);
         const response = await productsService.delete(id);
 
-        console.log(response.products);
+        console.log(response);
         setLoading(false);
       } catch (err) {
         setError(err as ErrorType);

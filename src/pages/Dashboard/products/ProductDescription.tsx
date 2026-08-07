@@ -5,7 +5,9 @@ import PopUp_layout from "../../../components/Layouts/common/PopUp_layout";
 export default function ProductDescription({
   close,
   product,
+  openForm,
 }: {
+  openForm: (id: number) => void;
   product: Product;
   close: () => void;
 }) {
@@ -18,7 +20,12 @@ export default function ProductDescription({
           <DescriptionZone product={product} />
         </div>
         <div className="flex w-full border-t border-border pt-2">
-          <button className="btn-outline ml-auto">Modify</button>
+          <button
+            onClick={() => openForm(product.id)}
+            className="btn-outline ml-auto"
+          >
+            Modify
+          </button>
         </div>
       </>
     </PopUp_layout>

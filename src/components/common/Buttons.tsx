@@ -2,13 +2,16 @@ export function Button({
   type,
   children,
   btnType,
+  OnClick
 }: {
   btnType: "primary" | "secondary";
   type?: "button" | "submit" | "reset";
   children: React.ReactNode;
+  OnClick?: ()=> void
 }) {
   return (
     <button
+    onClick={OnClick}
       type={type ?? "button"}
       className={`${btnType === "primary" ? "btn-primary" : "btn-secondary"} flex-nowrap active:scale-95`}
     >

@@ -24,7 +24,7 @@ export const productsService = {
     return get<ProductsResult>(`products/category/${category}`);
   },
 
-  async post(data: Product) {
+  async post(data: ProductSchemaType) {
     // ? Create a product
     return post<ProductsResult>("products/add", data);
   },
