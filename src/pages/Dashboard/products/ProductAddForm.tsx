@@ -5,6 +5,7 @@ import {
 } from "../../../schemas/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Header from "../../../components/Layouts/common/Header";
+import { toast } from "react-toastify";
 
 export default function ProductAddForm({
   close,
@@ -27,6 +28,11 @@ export default function ProductAddForm({
   const OnSubmit = (data: ProductSchemaType) => {
     console.log("Data:", data);
     addProduct(data);
+    toast.success("Product has been successfully added !", {
+      position: "top-center",
+      autoClose: 1000,
+      hideProgressBar: true,
+    });
     close();
   };
 

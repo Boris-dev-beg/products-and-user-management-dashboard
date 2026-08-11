@@ -15,10 +15,6 @@ export const productsService = {
     // ? Seach a products
     return get<ProductsResult>(`products/search?q=${search}`);
   },
-  async getCategories() {
-    // ? Get all categories
-    return get<string[]>("products/category-list");
-  },
   async sortByCategory(category: string) {
     // ? Get a products by his category
     return get<ProductsResult>(`products/category/${category}`);

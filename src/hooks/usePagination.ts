@@ -3,11 +3,12 @@ import { useState } from "react";
 export default function usePagination<T>(datas: T[], itemsPerPage: number) {
   // ! States
   const [actualPage, setActualPage] = useState<number>(1);
-  const numberOfPages = Math.ceil(datas.length / itemsPerPage);
+  const length = datas ? datas.length : 1;
+  const numberOfPages = Math.ceil(length / itemsPerPage);
   const start = (actualPage - 1) * itemsPerPage;
   const end = start + itemsPerPage;
 
-  const productsToShow = datas.slice(start, end) || [10];
+  const productsToShow = datas ? datas.slice(start, end) : [10].slice(start, end);
 
   // ! Functions
   const GotoNextPage = () =>
@@ -21,6 +22,6 @@ export default function usePagination<T>(datas: T[], itemsPerPage: number) {
     numberOfPages,
     GotoNextPage,
     GoToPreviousPage,
-    setActualPage
+    setActualPage,
   };
 }

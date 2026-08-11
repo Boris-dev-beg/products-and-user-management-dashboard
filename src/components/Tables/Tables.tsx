@@ -4,6 +4,7 @@ import Products_loading from "../Loading/products.loading";
 import Errors from "../Errors/errors";
 import type { ErrorType } from "../Errors/types/error.type";
 import User_loading from "../Loading/user.loading";
+import { toast } from "react-toastify";
 
 // ! PRODUCTS TABLE
 export function ProductTable({
@@ -73,7 +74,14 @@ const Body = ({
 }) => {
   const handleDelete = (id: number) => {
     const isConfirm = confirm(`Voulez-vous supprimer le produits d'ID: ${id}`);
-    if (isConfirm) deleteProduct(id);
+    if (isConfirm) {
+      deleteProduct(id);
+      toast.success("Product has been successfully deleted !", {
+        position: "top-center",
+        autoClose: 1000,
+        hideProgressBar: true,
+      });
+    }
   };
   return (
     <>
@@ -165,7 +173,7 @@ const BodyUser = ({
                   className="object-cover size-full"
                 />
               </span>
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1 items-start">
                 <h2 className="font-semibold text-lg text-heading">
                   {user.firstName} {user.lastName}
                 </h2>
@@ -175,13 +183,16 @@ const BodyUser = ({
             </div>
           </td>
           <td className="table-td">
-            <div className="flex flex-col gap-1 justify-center my-auto">
+            <div className="flex flex-col gap-1 items-start justify-center my-auto">
               <h2>{user.phone}</h2>
               <p>{user.company.name}</p>
             </div>
           </td>
           <td className="table-td">
-            <button onClick={() => ShowInfos(user.id)} className="flex items-center justify-center hover:bg-muted/20 rounded-btn p-1 active:scale-95 w-fit">
+            <button
+              onClick={() => ShowInfos(user.id)}
+              className="flex items-center justify-center hover:bg-muted/20 rounded-btn p-1 active:scale-95 w-fit"
+            >
               <ChevronRight />
             </button>
           </td>

@@ -62,7 +62,7 @@ export default function ProductsTable({
             "Brand",
             "Actions",
           ]}
-          body={productsToShow}
+          body={productsToShow as Product[]}
         />
         <TabFooter
           ChangePage={(nbre: number) => setActualPage(nbre)}

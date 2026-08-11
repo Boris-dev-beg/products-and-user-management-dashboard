@@ -7,7 +7,6 @@ import useProducts from "../../hooks/useProducts";
 import ProductForm from "./products/ProductUpdateForm";
 import useUsers from "../../hooks/useUsers";
 import useCategories from "../../hooks/useCategories";
-import type { Product, User } from "../../types/types";
 import type { ErrorType } from "../../components/Errors/types/error.type";
 import { BoxesIcon, ScanBox, Users2 } from "lucide-react";
 import UserDescription from "./Users/UserDescription";
@@ -22,8 +21,8 @@ export default function Dashboard() {
   const {
     product,
     products,
-    loading,
-    error,
+    ProdError,
+    isPending,
     search,
     filter,
     getOne,
@@ -34,16 +33,17 @@ export default function Dashboard() {
   const {
     users,
     user,
+    search: userSearch,
     getUser,
-    loading: userLoading,
-    error: userError,
+    isPending: userLoading,
+    usersError: userError,
   } = useUsers();
-  const { categories, loading: catLoading, error: catError } = useCategories();
 
   // ! Functions
   const handleOpen = (id: number) => {
     getOne(id);
     setIsOpen(true);
+    console.log("Product (Dashboard)", product);
   };
   const handleOpenForm = (id: number) => {
     getOne(id);
@@ -54,25 +54,16 @@ export default function Dashboard() {
     getUser(id);
     setShowUserInfos(true);
   };
+  console.log("TanStack datas", isPending, ProdError);
 
   // ! Render
   return (
     <>
       {/* KPIS Card */}
-      <KPIs
-        users={users}
-        products={products}
-        categories={categories}
-        userLoading={userLoading}
-        userError={userError}
-        prodLoading={loading}
-        prodError={error as ErrorType}
-        catLoading={catLoading}
-        catError={catError}
-      />
+      <KPIs />
 
       {/* Form Details */}
-      {isOpen && !loading && (
+      {isOpen && product && (
         <ProductDescription
           openForm={handleOpenForm}
           product={product}
@@ -81,7 +72,7 @@ export default function Dashboard() {
       )}
 
       {/* Form Update */}
-      {isOpenForm && (
+      {isOpenForm && product && (
         <ProductForm
           updateProduct={updateProduct}
           product={product}
@@ -105,8 +96,8 @@ export default function Dashboard() {
         {/* Products */}
         <ProductsTable
           products={products}
-          loading={loading}
-          error={error}
+          loading={isPending}
+          error={ProdError}
           deleteProduct={deleteProduct}
           search={search}
           filter={filter}
@@ -118,9 +109,10 @@ export default function Dashboard() {
         />
         {/* Users */}
         <UsersTable
+          search={userSearch}
           users={users}
           loading={userLoading}
-          error={userError}
+          error={userError as ErrorType}
           ShowInfos={handleShowUserInfos}
         />
       </div>
@@ -128,27 +120,10 @@ export default function Dashboard() {
   );
 }
 
-const KPIs = ({
-  users,
-  products,
-  categories,
-  userLoading,
-  userError,
-  prodLoading,
-  prodError,
-  catLoading,
-  catError,
-}: {
-  userLoading: boolean;
-  userError: ErrorType;
-  prodLoading: boolean;
-  prodError: ErrorType;
-  catLoading: boolean;
-  catError: ErrorType;
-  users: User[];
-  categories: string[];
-  products: Product[];
-}) => {
+const KPIs = () => {
+  const { products, isPending: prodLoading, ProdError: prodError } = useProducts();
+  const { users, isPending: userLoading, usersError: userError } = useUsers();
+  const { categories, loading: catLoading, error: catError } = useCategories();
   const KPIsDatas = [
     {
       icon: ScanBox,
@@ -189,7 +164,7 @@ const KPIs = ({
           subtitle={kpi.subtitle}
           value={kpi.value}
           loading={kpi.loading}
-          error={kpi.error}
+          error={kpi.error as ErrorType}
         />
       ))}
     </div>

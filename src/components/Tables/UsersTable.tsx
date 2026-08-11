@@ -1,5 +1,7 @@
+import { useState } from "react";
 import usePagination from "../../hooks/usePagination";
 import type { User } from "../../types/types";
+import { SearchInput } from "../common/Inputs";
 import { TabFooter } from "../common/TabFooter";
 import type { ErrorType } from "../Errors/types/error.type";
 import { UserTable } from "./Tables";
@@ -9,13 +11,24 @@ export default function UsersTable({
   loading,
   error,
   ShowInfos,
+  search,
 }: {
+  search: (searchTerm: string) => void;
   ShowInfos: (id: number) => void;
   users: User[];
   loading: boolean;
   error: ErrorType;
 }) {
   // ! States
+  const [searchValue, setSearchValue] = useState<string>("");
+
+  // ! Functions
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchValue(value);
+    search(value);
+  };
+
   const {
     productsToShow,
     actualPage,
@@ -31,10 +44,15 @@ export default function UsersTable({
       <div className="flex flex-col gap-4">
         <h2 className="font-semibold text-xl">Users</h2>
         <form action="#" className="w-full flex">
-          {/* <SearchInput /> */}
+          <SearchInput searchValue={searchValue} handleChange={handleChange} />
         </form>
       </div>
-      <UserTable Users={productsToShow} error={error} loading={loading} ShowInfos={ShowInfos} />
+      <UserTable
+        Users={productsToShow}
+        error={error}
+        loading={loading}
+        ShowInfos={ShowInfos}
+      />
       <TabFooter
         ChangePage={(nbre: number) => setActualPage(nbre)}
         actualPage={actualPage}

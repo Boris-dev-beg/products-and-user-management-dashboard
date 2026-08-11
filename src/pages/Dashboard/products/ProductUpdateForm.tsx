@@ -7,6 +7,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import Header from "../../../components/Layouts/common/Header";
+import { toast } from "react-toastify";
 
 export default function ProductForm({
   close,
@@ -18,6 +19,7 @@ export default function ProductForm({
   close: () => void;
 }) {
   // ! States
+  console.log("Product (ProductForm):", product);
   const {
     handleSubmit,
     register,
@@ -26,12 +28,25 @@ export default function ProductForm({
   } = useForm<ProductSchemaType>({
     resolver: zodResolver(productSchema),
     mode: "onChange",
+    defaultValues: {
+      title: product.title || "",
+      brand: product.brand || "",
+      category: product.category || "",
+      description: product.description || "",
+      warrantyInformation: product.warrantyInformation || "",
+      price: product.price?.toString() || "",
+    },
   });
 
   // ! functions
   const OnSubmit = (data: ProductSchemaType) => {
     console.log("Data:", data);
     updateProduct(product.id, data);
+    toast.success("Product has been successfully updated !", {
+      position: "top-center",
+      autoClose: 1000,
+      hideProgressBar: true,
+    });
     close();
   };
 

@@ -11,6 +11,7 @@ export default function ProductDescription({
   product: Product;
   close: () => void;
 }) {
+  console.log("Product (ProductDescription):", product);
   return (
     <PopUp_layout>
       <>

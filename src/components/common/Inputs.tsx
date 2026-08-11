@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
-import useProducts from "../../hooks/useProducts";
+// import useProducts from "../../hooks/useProducts";
 import type React from "react";
+import useCategories from "../../hooks/useCategories";
 
 export function SearchInput({
   searchValue,
@@ -33,7 +34,7 @@ export function FilterInput({
 }: {
   handleCategoryChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
 }) {
-  const { categories } = useProducts();
+  const { categories } = useCategories();
 
   return (
     <select
