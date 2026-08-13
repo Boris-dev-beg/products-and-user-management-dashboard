@@ -19,7 +19,7 @@ export default function KPIsCard({
   subtitle: string;
 }) {
   return (
-    <div className="kpi-card">
+    <div className="kpi-card" >
       <span
         className={`kpi-card-icon ${iconColor == "blue" ? "bg-kpi-blue-bg text-kpi-blue-icon" : iconColor == "green" ? "bg-kpi-green-bg text-kpi-green-icon" : "bg-kpi-purple-bg text-kpi-purple-icon"}`}
       >
@@ -30,7 +30,7 @@ export default function KPIsCard({
         {loading ? (
           <span className="bg-muted/20 animate-pulse rounded-xl h-6 w-full" />
         ) : error ? (
-          <span className="text-danger font-semibold text-xl">--/--</span>
+          <span className="text-orange-300 font-semibold text-xl">--/--</span>
         ) : (
           <h1 className="kpi-card-value">{value}</h1>
         )}

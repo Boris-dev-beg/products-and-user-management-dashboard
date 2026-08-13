@@ -42,13 +42,13 @@ export default function UsersTable({
   return (
     <div className="flex flex-col gap-4 p-4 rounded-card bg-card-bg">
       <div className="flex flex-col gap-4">
-        <h2 className="font-semibold text-xl">Users</h2>
+        <h2 className="font-semibold text-xl text-heading">Users</h2>
         <form action="#" className="w-full flex">
           <SearchInput searchValue={searchValue} handleChange={handleChange} />
         </form>
       </div>
       <UserTable
-        Users={productsToShow}
+        Users={productsToShow as User[]}
         error={error}
         loading={loading}
         ShowInfos={ShowInfos}

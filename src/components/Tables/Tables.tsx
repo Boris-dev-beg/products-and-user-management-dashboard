@@ -72,6 +72,7 @@ const Body = ({
   body: Product[];
   Open: (id: number) => void;
 }) => {
+  // ! States
   const handleDelete = (id: number) => {
     const isConfirm = confirm(`Voulez-vous supprimer le produits d'ID: ${id}`);
     if (isConfirm) {
@@ -83,6 +84,7 @@ const Body = ({
       });
     }
   };
+  // ! Render
   return (
     <>
       {body.map((prod, index) => (

@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export default function useProducts() {
   // ! States
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
   // ? All Product
   const [products, setProducts] = useState<Product[]>([]);
   const {
@@ -29,7 +29,11 @@ export default function useProducts() {
 
   // ? Search
   const [searchElt, setSeachElt] = useState<string>("");
-  const { data: searchedProduct } = useQuery({
+  const {
+    data: searchedProduct,
+    isPending: searchPending,
+    error: searchError,
+  } = useQuery({
     queryKey: ["searchedProduct", searchElt],
     queryFn: () => productsService.search(searchElt),
     enabled: searchElt !== undefined,
@@ -134,6 +138,9 @@ export default function useProducts() {
     isPending,
 
     search,
+    searchPending,
+    searchError,
+
     filter,
     getOne,
     addProduct,

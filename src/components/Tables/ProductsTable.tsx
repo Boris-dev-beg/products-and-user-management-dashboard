@@ -44,7 +44,7 @@ export default function ProductsTable({
   // ! Render
   return (
     <div className="flex flex-col gap-4 px-6 py-3 bg-card-bg rounded-card">
-      <h1 className="font-semibold text-xl">Products</h1>
+      <h1 className="font-semibold text-xl text-heading">Products</h1>
       <div className="flex flex-col gap-5">
         <SearchBar OpenFormAdd={OpenFormAdd} search={search} filter={filter} />
         <ProductTable
@@ -91,8 +91,8 @@ const SearchBar = ({
   // ! Functions
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
-    setSearchValue(value);
     search(value);
+    setSearchValue(value);
   };
   const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value;

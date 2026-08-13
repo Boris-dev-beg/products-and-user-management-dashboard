@@ -11,10 +11,10 @@ import type { ErrorType } from "../../components/Errors/types/error.type";
 import { BoxesIcon, ScanBox, Users2 } from "lucide-react";
 import UserDescription from "./Users/UserDescription";
 import ProductAddForm from "./products/ProductAddForm";
+import { useProductDescriptionStore } from "../../store/Product_Description.store";
 
 export default function Dashboard() {
   // ! States
-  const [isOpen, setIsOpen] = useState(false);
   const [isOpenForm, setIsOpenForm] = useState(false);
   const [isOpenFormAdd, setIsOpenFormAdd] = useState(false);
   const [showUserInfos, setShowUserInfos] = useState(false);
@@ -39,22 +39,25 @@ export default function Dashboard() {
     usersError: userError,
   } = useUsers();
 
+  const isOpen = useProductDescriptionStore((state) => state.isOpen);
+  const closeWindow = useProductDescriptionStore((state) => state.closeWindow);
+  const openWindow = useProductDescriptionStore((state) => state.openWindow);
+
   // ! Functions
   const handleOpen = (id: number) => {
+    openWindow();
     getOne(id);
-    setIsOpen(true);
     console.log("Product (Dashboard)", product);
   };
   const handleOpenForm = (id: number) => {
     getOne(id);
-    setIsOpen(false);
+    closeWindow();
     setIsOpenForm(true);
   };
   const handleShowUserInfos = (id: number) => {
     getUser(id);
     setShowUserInfos(true);
   };
-  console.log("TanStack datas", isPending, ProdError);
 
   // ! Render
   return (
@@ -63,11 +66,10 @@ export default function Dashboard() {
       <KPIs />
 
       {/* Form Details */}
-      {isOpen && product && (
+      {isOpen && (
         <ProductDescription
           openForm={handleOpenForm}
           product={product}
-          close={() => setIsOpen(false)}
         />
       )}
 
@@ -121,7 +123,11 @@ export default function Dashboard() {
 }
 
 const KPIs = () => {
-  const { products, isPending: prodLoading, ProdError: prodError } = useProducts();
+  const {
+    products,
+    isPending: prodLoading,
+    ProdError: prodError,
+  } = useProducts();
   const { users, isPending: userLoading, usersError: userError } = useUsers();
   const { categories, loading: catLoading, error: catError } = useCategories();
   const KPIsDatas = [
